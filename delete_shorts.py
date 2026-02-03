@@ -104,11 +104,13 @@ if __name__ == "__main__":
         print("No shorts found.")
     for short in shorts:
         video_id = short.get('youtube_id')
+        video_name = short.get('title')
+        channel_name = short.get('channel_name')
         if video_id and not args.dry_run:
-            print(f"Deleting video with ID: {video_id}")
+            print(f"Deleting video with ID: {video_id}, Title: {video_name}, Channel: {channel_name}")
             result = delete_short(args.api_key, video_id, args.url)
             print(result)
         elif args.dry_run:
-            print(f"[DRY RUN] Would delete video with ID: {video_id}")
+            print(f"[DRY RUN] Would delete video with ID: {video_id}, Title: {video_name}, Channel: {channel_name}")
         else:
             print("No video ID found for the short.")

@@ -105,7 +105,7 @@ if __name__ == "__main__":
     for short in shorts:
         video_id = short.get('youtube_id')
         video_name = short.get('title')
-        channel_name = short.get('channel_name')
+        channel_name = short.get('channel').get('channel_name')
         if video_id and not args.dry_run:
             print(f"Deleting video with ID: {video_id}, Title: {video_name}, Channel: {channel_name}")
             result = delete_short(args.api_key, video_id, args.url)
